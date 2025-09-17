@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Usuário - Sistema de Usuários{% endblock %}
+
+{% block content %}
+<!-- Cabeçalho da página -->
+<div class="page-header">
+    <h1 class="display-3 fw-bold mb-3">
+        <i class="bi bi-pencil-square me-3"></i>Editar Usuário
+    </h1>
+    <p class="lead fs-4 mb-0">Atualize as informações do usuário selecionado</p>
+</div>
+
+<!-- Formulário de edição -->
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('editar', id=usuario.id) }}">
+                    <!-- Campo ID (somente leitura) -->
+                    <div class="mb-4">
+                        <label for="id" class="form-label fw-semibold">
+                            <i class="bi bi-hash me-2 text-secondary"></i>
+                            ID do Usuário
+                        </label>
+                        <input type="text" 
+                               class="form-control form-control-lg bg-light" 
+                               id="id" 
+                               value="{{ usuario.id }}" 
+                               readonly 
+                               disabled>
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>
+                            ID único do usuário (não pode ser alterado)
+                        </div>
+                    </div>
+
+                    <!-- Campo Nome -->
+                    <div class="mb-4">
+                        <label for="nome" class="form-label fw-semibold">
+                            <i class="bi bi-person me-2 text-primary"></i>
+                            Nome Completo
+                        </label>
+                        <input type="text" 
+                               class="form-control form-control-lg" 
+                               id="nome" 
+                               name="nome" 
+                               value="{{ usuario.nome }}"
+                               placeholder="Digite o nome completo"
+                               required
+                               autofocus>
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Digite o nome completo do usuário
+                        </div>
+                    </div>
+
+                    <!-- Campo Email -->
+                    <div class="mb-4">
+                        <label for="email" class="form-label fw-semibold">
+                            <i class="bi bi-envelope me-2 text-primary"></i>
+                            Email
+                        </label>
+                        <input type="email" 
+                               class="form-control form-control-lg" 
+                               id="email" 
+                               name="email" 
+                               value="{{ usuario.email }}"
+                               placeholder="exemplo@email.com"
+                               required>
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>
+                            O email deve ser único no sistema
+                        </div>
+                    </div>
+
+                    <!-- Campo Nova Senha (opcional) -->
+                    <div class="mb-4">
+                        <label for="senha" class="form-label fw-semibold">
+                            <i class="bi bi-lock me-2 text-warning"></i>
+                            Nova Senha (opcional)
+                        </label>
+                        <div class="input-group input-group-lg">
+                            <input type="password" 
+                                   class="form-control" 
+                                   id="senha" 
+                                   name="senha" 
+                                   placeholder="Deixe em branco para manter a senha atual"
+                                   minlength="6">
+                            <button class="btn btn-outline-secondary" 
+                                    type="button" 
+                                    onclick="togglePassword('senha')">
+                                <i class="bi bi-eye" id="senha-icon"></i>
+                            </button>
+                        </div>
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Deixe em branco para manter a senha atual, ou digite uma nova senha com pelo menos 6 caracteres
+                        </div>
+                    </div>
+
+                    <!-- Botões de ação -->
+                    <div class="d-grid gap-3 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg px-4 py-3">
+                            <i class="bi bi-arrow-left me-2"></i>
+                            Voltar
+                        </a>
+                        <button type="submit" class="btn btn-warning btn-lg px-4 py-3">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Atualizar Usuário
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Card de informações -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title text-warning fw-bold mb-4">
+                    <i class="bi bi-lightbulb me-2"></i>
+                    Informações sobre a edição
+                </h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-check-circle text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">Nome e email são obrigatórios</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-check-circle text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">Senha é opcional - deixe em branco para manter</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-check-circle text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">Email deve ser único no sistema</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-check-circle text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">Alterações são salvas automaticamente</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card de ações rápidas -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title text-info fw-bold mb-4">
+                    <i class="bi bi-lightning me-2"></i>
+                    Ações Rápidas
+                </h5>
+                <div class="d-grid gap-3">
+                    <a href="{{ url_for('visualizar', id=usuario.id) }}" class="btn btn-outline-info btn-lg">
+                        <i class="bi bi-eye me-2"></i>
+                        Visualizar Usuário
+                    </a>
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-list me-2"></i>
+                        Voltar à Lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script para toggle de visibilidade da senha -->
+<script>
+    // Toggle de visibilidade da senha
+    function togglePassword(fieldId) {
+        const field = document.getElementById(fieldId);
+        const icon = document.getElementById(fieldId + '-icon');
+        
+        if (field.type === 'password') {
+            field.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            field.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    }
+</script>
+{% endblock %} 

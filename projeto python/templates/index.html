@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Início - Sistema de Usuários{% endblock %}
+
+{% block content %}
+<!-- Cabeçalho da página -->
+<div class="page-header">
+    <h1 class="display-3 fw-bold mb-3">
+        <i class="bi bi-people-fill me-3"></i>Lista de Usuários
+    </h1>
+    <p class="lead fs-4 mb-0">Gerencie todos os usuários do sistema com facilidade</p>
+</div>
+
+<!-- Card de estatísticas -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="stats-card">
+            <h3 class="display-4 fw-bold mb-3">{{ usuarios|length }}</h3>
+            <p class="fs-5 fw-semibold">Total de Usuários</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card">
+            <h3 class="display-4 fw-bold mb-3">
+                <i class="bi bi-person-plus"></i>
+            </h3>
+            <p class="fs-5 fw-semibold">Novo Usuário</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card">
+            <h3 class="display-4 fw-bold mb-3">
+                <i class="bi bi-gear"></i>
+            </h3>
+            <p class="fs-5 fw-semibold">Gerenciar</p>
+        </div>
+    </div>
+</div>
+
+<!-- Botão para cadastrar novo usuário -->
+<div class="text-center mb-5">
+    <a href="{{ url_for('cadastrar') }}" class="btn btn-primary btn-lg px-5 py-4">
+        <i class="bi bi-person-plus me-3"></i>
+        Cadastrar Novo Usuário
+    </a>
+</div>
+
+<!-- Tabela de usuários -->
+<div class="card">
+    <div class="card-body p-0">
+        {% if usuarios %}
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th class="text-center"><i class="bi bi-hash me-2"></i>ID</th>
+                            <th><i class="bi bi-person me-2"></i>Nome</th>
+                            <th><i class="bi bi-envelope me-2"></i>Email</th>
+                            <th class="text-center"><i class="bi bi-gear me-2"></i>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for usuario in usuarios %}
+                        <tr>
+                            <td class="text-center">
+                                <span class="badge bg-primary rounded-pill fs-6 px-3 py-2">{{ usuario.id }}</span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                        <i class="bi bi-person-circle fs-3 text-primary"></i>
+                                    </div>
+                                    <span class="fw-bold fs-6">{{ usuario.nome }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <a href="mailto:{{ usuario.email }}" class="text-decoration-none text-info fw-semibold">
+                                    <i class="bi bi-envelope me-2"></i>
+                                    {{ usuario.email }}
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a href="{{ url_for('visualizar', id=usuario.id) }}" 
+                                       class="btn btn-outline-info btn-sm" 
+                                       title="Visualizar">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    
+                                    <a href="{{ url_for('editar', id=usuario.id) }}" 
+                                       class="btn btn-outline-warning btn-sm" 
+                                       title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    
+                                    <button type="button" 
+                                            class="btn btn-outline-danger btn-sm" 
+                                            title="Excluir"
+                                            onclick="confirmarExclusao({{ usuario.id }}, '{{ usuario.nome }}')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <!-- Mensagem quando não há usuários -->
+            <div class="text-center py-5">
+                <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
+                     style="width: 120px; height: 120px;">
+                    <i class="bi bi-people display-1 text-muted"></i>
+                </div>
+                <h3 class="text-muted fw-light mb-3">Nenhum usuário cadastrado</h3>
+                <p class="text-muted mb-4 fs-5">Comece cadastrando o primeiro usuário do sistema</p>
+                <a href="{{ url_for('cadastrar') }}" class="btn btn-primary btn-lg px-5 py-4">
+                    <i class="bi bi-person-plus me-3"></i>
+                    Cadastrar Primeiro Usuário
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Informações adicionais -->
+<div class="row g-4 mt-5">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title text-primary fw-bold mb-4">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Informações do Sistema
+                </h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-check-circle text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">CRUD completo implementado</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-shield-check text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">Senhas criptografadas</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-database text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">Banco SQLite integrado</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-phone text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">Design responsivo</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title text-warning fw-bold mb-4">
+                    <i class="bi bi-lightning me-2"></i>
+                    Funcionalidades
+                </h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-plus-circle text-primary me-3 fs-5"></i>
+                        <span class="fw-semibold">Cadastrar usuários</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-list text-primary me-3 fs-5"></i>
+                        <span class="fw-semibold">Listar todos os usuários</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-pencil-square text-primary me-3 fs-5"></i>
+                        <span class="fw-semibold">Editar informações</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-trash text-primary me-3 fs-5"></i>
+                        <span class="fw-semibold">Excluir usuários</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastrar Usuário - Sistema de Usuários{% endblock %}
+
+{% block content %}
+<!-- Cabeçalho da página -->
+<div class="page-header">
+    <h1 class="display-4 fw-bold mb-2">
+        <i class="bi bi-person-plus me-3"></i>Cadastrar Novo Usuário
+    </h1>
+    <p class="lead mb-0">Preencha os dados para criar uma nova conta</p>
+</div>
+
+<!-- Formulário de cadastro -->
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('cadastrar') }}">
+                    <!-- Campo Nome -->
+                    <div class="mb-4">
+                        <label for="nome" class="form-label fw-semibold">
+                            <i class="bi bi-person me-2 text-primary"></i>
+                            Nome Completo
+                        </label>
+                        <input type="text" 
+                               class="form-control form-control-lg" 
+                               id="nome" 
+                               name="nome" 
+                               placeholder="Digite o nome completo"
+                               required
+                               autofocus>
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Digite o nome completo do usuário
+                        </div>
+                    </div>
+
+                    <!-- Campo Email -->
+                    <div class="mb-4">
+                        <label for="email" class="form-label fw-semibold">
+                            <i class="bi bi-envelope me-2 text-primary"></i>
+                            Email
+                        </label>
+                        <input type="email" 
+                               class="form-control form-control-lg" 
+                               id="email" 
+                               name="email" 
+                               placeholder="exemplo@email.com"
+                               required>
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>
+                            O email deve ser único no sistema
+                        </div>
+                    </div>
+
+                    <!-- Campo Senha -->
+                    <div class="mb-4">
+                        <label for="senha" class="form-label fw-semibold">
+                            <i class="bi bi-lock me-2 text-primary"></i>
+                            Senha
+                        </label>
+                        <div class="input-group input-group-lg">
+                            <input type="password" 
+                                   class="form-control" 
+                                   id="senha" 
+                                   name="senha" 
+                                   placeholder="Digite uma senha segura"
+                                   required
+                                   minlength="6">
+                            <button class="btn btn-outline-secondary" 
+                                    type="button" 
+                                    onclick="togglePassword('senha')">
+                                <i class="bi bi-eye" id="senha-icon"></i>
+                            </button>
+                        </div>
+                        <div class="form-text">
+                            <i class="bi bi-shield-check me-1"></i>
+                            A senha deve ter pelo menos 6 caracteres
+                        </div>
+                    </div>
+
+                    <!-- Campo Confirmar Senha -->
+                    <div class="mb-4">
+                        <label for="confirmar_senha" class="form-label fw-semibold">
+                            <i class="bi bi-lock-fill me-2 text-primary"></i>
+                            Confirmar Senha
+                        </label>
+                        <div class="input-group input-group-lg">
+                            <input type="password" 
+                                   class="form-control" 
+                                   id="confirmar_senha" 
+                                   name="confirmar_senha" 
+                                   placeholder="Confirme a senha"
+                                   required
+                                   minlength="6">
+                            <button class="btn btn-outline-secondary" 
+                                    type="button" 
+                                    onclick="togglePassword('confirmar_senha')">
+                                <i class="bi bi-eye" id="confirmar_senha-icon"></i>
+                            </button>
+                        </div>
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Digite a mesma senha para confirmar
+                        </div>
+                    </div>
+
+                    <!-- Botões de ação -->
+                    <div class="d-grid gap-3 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg px-4 py-3">
+                            <i class="bi bi-arrow-left me-2"></i>
+                            Voltar
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg px-4 py-3">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Cadastrar Usuário
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Card de informações -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title text-warning">
+                    <i class="bi bi-lightbulb me-2"></i>
+                    Dicas para uma senha segura
+                </h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle text-success me-2"></i>
+                        Use pelo menos 6 caracteres
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle text-success me-2"></i>
+                        Combine letras maiúsculas e minúsculas
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle text-success me-2"></i>
+                        Inclua números e símbolos especiais
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle text-success me-2"></i>
+                        Evite informações pessoais óbvias
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script para validação de senha e toggle de visibilidade -->
+<script>
+    // Toggle de visibilidade da senha
+    function togglePassword(fieldId) {
+        const field = document.getElementById(fieldId);
+        const icon = document.getElementById(fieldId + '-icon');
+        
+        if (field.type === 'password') {
+            field.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            field.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    }
+
+    // Validação de confirmação de senha
+    document.getElementById('confirmar_senha').addEventListener('input', function() {
+        const senha = document.getElementById('senha').value;
+        const confirmarSenha = this.value;
+        
+        if (senha !== confirmarSenha) {
+            this.setCustomValidity('As senhas não coincidem');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+
+    // Validação em tempo real
+    document.getElementById('senha').addEventListener('input', function() {
+        const confirmarSenha = document.getElementById('confirmar_senha');
+        if (confirmarSenha.value) {
+            if (this.value !== confirmarSenha.value) {
+                confirmarSenha.setCustomValidity('As senhas não coincidem');
+            } else {
+                confirmarSenha.setCustomValidity('');
+            }
+        }
+    });
+</script>
+{% endblock %} 

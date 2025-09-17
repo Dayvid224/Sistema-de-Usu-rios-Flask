@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Visualizar Usuário - Sistema de Usuários{% endblock %}
+
+{% block content %}
+<!-- Cabeçalho da página -->
+<div class="page-header">
+    <h1 class="display-3 fw-bold mb-3">
+        <i class="bi bi-eye me-3"></i>Visualizar Usuário
+    </h1>
+    <p class="lead fs-4 mb-0">Detalhes completos do usuário selecionado</p>
+</div>
+
+<!-- Informações do usuário -->
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <!-- Card principal com informações -->
+        <div class="card">
+            <div class="card-body text-center p-4">
+                <!-- Avatar do usuário -->
+                <div class="mb-4">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center" 
+                         style="width: 140px; height: 140px; box-shadow: 0 10px 30px rgba(13, 110, 253, 0.3);">
+                        <i class="bi bi-person-circle display-1 text-white"></i>
+                    </div>
+                </div>
+                
+                <!-- Nome do usuário -->
+                <h2 class="card-title text-primary mb-4 fw-bold display-6">{{ usuario.nome }}</h2>
+                
+                <!-- Informações detalhadas -->
+                <div class="row text-start">
+                    <div class="col-12">
+                        <div class="bg-light rounded p-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-secondary rounded p-3 me-3">
+                                    <i class="bi bi-hash fs-3 text-white"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block fw-semibold mb-1">ID do Usuário</small>
+                                    <strong class="fs-4 fw-bold">{{ usuario.id }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-light rounded p-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info rounded p-3 me-3">
+                                    <i class="bi bi-envelope fs-3 text-white"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block fw-semibold mb-1">Email</small>
+                                    <strong class="fs-4 fw-bold">{{ usuario.email }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-light rounded p-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success rounded p-3 me-3">
+                                    <i class="bi bi-calendar-check fs-3 text-white"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block fw-semibold mb-1">Status</small>
+                                    <span class="badge bg-success fs-6 px-3 py-2 fw-bold">Ativo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card de ações -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title text-center mb-4 text-primary fw-bold">
+                    <i class="bi bi-gear me-2"></i>
+                    Ações Disponíveis
+                </h5>
+                
+                <div class="d-grid gap-3">
+                    <a href="{{ url_for('editar', id=usuario.id) }}" class="btn btn-warning btn-lg">
+                        <i class="bi bi-pencil-square me-2"></i>
+                        Editar Usuário
+                    </a>
+                    
+                    <button type="button" 
+                            class="btn btn-danger btn-lg"
+                            onclick="confirmarExclusao({{ usuario.id }}, '{{ usuario.nome }}')">
+                        <i class="bi bi-trash me-2"></i>
+                        Excluir Usuário
+                    </button>
+                    
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Voltar à Lista
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card de informações do sistema -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title text-info fw-bold mb-4">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Informações do Sistema
+                </h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-check-circle text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">Usuário cadastrado no sistema</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-shield-check text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">Senha criptografada com segurança</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-database text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">Dados armazenados em SQLite</span>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-clock text-success me-3 fs-5"></i>
+                        <span class="fw-semibold">Última atualização: Hoje</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
